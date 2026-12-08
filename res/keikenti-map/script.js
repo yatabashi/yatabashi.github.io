@@ -38,12 +38,18 @@ async function applyValues(csvPath) {
     valueMap.set(code, value)
   }
 
-  // ドラッグ判定用
-  let x, y;
-  const container = document.getElementById('container');
-  container.addEventListener('mousedown', (e) => {
-    x = e.clientX;
-    y = e.clientY;
+  // 画面タップに対応
+  let isSingleTouch, touchStartX, touchStartY;
+
+  // タップ開始時の処理
+  container.addEventListener('touchstart', (e) => {
+    if (e.touches.length == 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isSingleTouch = true;
+    } else {
+      isSingleTouch = false;
+    }
   });
 
   // 市区町村ごとに処理
@@ -60,12 +66,25 @@ async function applyValues(csvPath) {
       valueToSet == 1 ? "#b7ddfd" : "#fff"
     );
 
-    // クリックイベントを登録
-    elm.addEventListener('click', (e) => {
-      if (Math.hypot(e.clientX - x, e.clientY - y) > 0) return;
+    // マウスオーバー時の処理
+    elm.addEventListener('mouseover', () => {
+      const name = document.getElementById('muni-name');
+      name.textContent = lines.find((line) => line.startsWith(elm.id)).split(",")[1];
+    });
+
+    // タップ終了時の処理
+    elm.addEventListener('touchend', (e) => {
+      const draggedDistance = Math.hypot(e.changedTouches[0].clientX - touchStartX, e.changedTouches[0].clientY - touchStartY);
+
+      if (!isSingleTouch || e.touches.length != 0 || draggedDistance > 5) {
+        isSingleTouch = false;
+        return;
+      }
 
       const name = document.getElementById('muni-name');
       name.textContent = lines.find((line) => line.startsWith(elm.id)).split(",")[1];
+
+      isSingleTouch = false;
     });
   });
 }
