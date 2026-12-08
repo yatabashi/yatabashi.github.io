@@ -35,6 +35,9 @@ body {
     left: 0; top: 0;
     margin: 0.5em;
     padding: 0.5em;
+    width: 7em;
+    height: 1.5em;
+    box-sizing: content-box;
 
     background-color: #FFFFFF;
     border: 2px solid var(--black);
