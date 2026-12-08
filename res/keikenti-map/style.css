@@ -1,14 +1,13 @@
 body {
     padding: 0;
+    background-color: #eef3ff;
 }
 
-/* 画像を表示する枠（ビューポート） */
 #container {
     width: 100vw;
     height: 100vh;
     text-align: center;
     overflow: hidden;
-    background-color: #eef3ff;
     cursor: grab;
 }
 
@@ -16,7 +15,7 @@ body {
     cursor: grabbing;
 }
 
-#map {
+#container svg {
     display: block;
     width: 100%;
     height: 100%;
@@ -24,5 +23,18 @@ body {
     max-height: 100%;
     object-fit: contain;
     transform-origin: 0 0;
-    pointer-events: none;
+}
+
+#muni-name {
+    position: absolute;
+    left: 0; top: 0;
+    margin: 0.5em;
+    padding: 0.5em;
+
+    background-color: #FFFFFF;
+    border: 2px solid var(--black);
+    border-radius: 0.25em;
+
+    text-align: center;
+    font-size: 1.5em;
 }
