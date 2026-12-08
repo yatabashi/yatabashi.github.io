@@ -17,7 +17,7 @@ function setupPanzoom(elm) {
   });
 }
 
-async function applyValues(csvPath) {
+async function applyData(csvPath) {
   // 経県値読み込み
   const response = await fetch(csvPath);
   if (!response.ok) {
@@ -94,5 +94,5 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   setupPanzoom(document.getElementById('container'))
 
-  await applyValues('res/keikenti-map/data.csv');
+  await applyData('res/keikenti-map/data.csv');
 });
