@@ -87,6 +87,12 @@ async function applyData(csvPath) {
       isSingleTouch = false;
     });
   });
+
+  // マウスリーブ時の処理
+  document.getElementById("municipalities").addEventListener('mouseleave', () => {
+    const name = document.getElementById('muni-name');
+    name.textContent = "";
+  });
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
